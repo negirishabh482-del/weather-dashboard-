@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="SkyCast — fast, beautiful weather and five-day forecasts for cities around the world.">
+  <title>SkyCast — Weather, beautifully simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-icon">✦</span> skycast</a>
+      <div class="live-pill"><span class="pulse"></span> LIVE WEATHER</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">WEATHER, WITHOUT THE NOISE</p>
+      <h1>Look outside.<br><span>Know the forecast.</span></h1>
+      <p class="hero-copy">Clear, current weather and a five-day outlook for anywhere in the world.</p>
+    </section>
+
+    <form id="search-form" class="search" autocomplete="off">
+      <span class="search-glass" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="city-input">Search for a city</label>
+      <input id="city-input" type="search" maxlength="80" placeholder="Search city — e.g. Dehradun" aria-describedby="status" required>
+      <button id="search-button" type="submit">Search <span aria-hidden="true">↗</span></button>
+      <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+    </form>
+    <div class="search-tools">
+      <p id="status" class="status" role="status" aria-live="polite">Search a city to see its weather.</p>
+      <button id="location-button" class="text-button" type="button">◎ Use my location</button>
+    </div>
+
+    <div id="loading-view" class="loading-view" hidden aria-label="Loading weather">
+      <div class="skeleton main-skeleton"></div>
+      <div class="skeleton-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <article class="current-card">
+        <div class="current-top">
+          <div>
+            <p class="card-label">CURRENT CONDITIONS</p>
+            <h2 id="location-name">—</h2>
+            <p id="current-date" class="muted">—</p>
+          </div>
+          <button id="favorite-button" class="favorite" type="button" aria-label="Add city to favorites" title="Save favorite">☆</button>
+        </div>
+        <div class="current-weather">
+          <div class="weather-icon" id="current-icon" aria-hidden="true">☀</div>
+          <div><p id="current-temperature" class="temperature">--°</p><p id="current-condition" class="condition">—</p><p id="feels-note" class="muted">Current temperature</p></div>
+        </div>
+        <div class="details">
+          <div><span>↗</span><small>Today's high</small><strong id="today-high">--°</strong></div>
+          <div><span>↘</span><small>Today's low</small><strong id="today-low">--°</strong></div>
+          <div><span>⌖</span><small>Coordinates</small><strong id="coordinates">—</strong></div>
+          <div><span>◷</span><small>Local time</small><strong id="local-time">—</strong></div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="section-title"><div><p class="card-label">PLAN AHEAD</p><h2>Next five days</h2></div><button id="refresh-button" class="text-button" type="button">↻ Refresh</button></div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+      <section class="favorites-section">
+        <div class="section-title"><div><p class="card-label">QUICK ACCESS</p><h2>Favorite cities</h2></div></div>
+        <div id="favorites-list" class="favorites-list"><p class="muted">Save a city with ☆ to see it here.</p></div>
+      </section>
+    </section>
+
+    <footer><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span><span>SkyCast · Made for curious explorers ✦</span></footer>
+  </main>
+</body>
+</html>
